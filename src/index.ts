@@ -15,6 +15,19 @@ const app = new App({
      }
     });
 
+    app.message(/^!roll$/i, async ({ say }) => {
+        const diceFaces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+        const roll = Math.floor(Math.random() * 6) + 1;
+        const dieEmoji = dceFaces[roll - 1];
+        
+        await say(`You rolled a *${roll}* ${dieEmoji}`);
+    });
+
+    app.message(/^!coinflip$/i, async ({ say }) => {
+        const coin = Math.random() < 0.5 ? "Heads" : "Tails";
+        await say(`It landed on *${result}* 🪙!`);
+    });
+    
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
